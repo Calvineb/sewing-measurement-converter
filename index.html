@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sewing Measurement Converter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="converter-card" aria-labelledby="page-title">
+      <header class="app-header">
+        <p class="label-tag">Pattern scratchpad</p>
+        <h1 id="page-title">Sewing Measurement Converter</h1>
+      </header>
+
+      <div class="settings-row">
+        <label for="unit-select">Convert from:</label>
+        <select id="unit-select" name="unit">
+          <option value="inches">Inches</option>
+          <option value="yards">Yards</option>
+        </select>
+      </div>
+
+      <div class="rows-header" aria-hidden="true">
+        <span>Measurement</span>
+        <span>Centimeters</span>
+      </div>
+
+      <div id="conversion-rows" class="conversion-rows" aria-label="Conversion scratchpad"></div>
+
+      <div class="actions-row">
+        <button id="clear-all" type="button">Clear All</button>
+      </div>
+
+      <p class="tip">Tip: Keep several pattern measurements visible while you work.</p>
+    </section>
+  </main>
+</body>
+</html>
