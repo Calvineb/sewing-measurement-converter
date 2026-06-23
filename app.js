@@ -1,34 +1,53 @@
-const unitSelect = document.querySelector("#unit-select");
+const conversionOptions = document.querySelectorAll(".conversion-option");
 const rowsContainer = document.querySelector("#conversion-rows");
 const clearAllButton = document.querySelector("#clear-all");
+const inputHeading = document.querySelector("#input-heading");
+const resultHeading = document.querySelector("#result-heading");
 
 const rowCount = 10;
 const storageKey = "sewingMeasurementConverter";
+let selectedUnitKey = "inches";
 
-// These conversion rates turn the selected unit into centimeters.
-const centimetersPerUnit = {
-  inches: 2.54,
-  yards: 91.44
+const units = {
+  inches: {
+    inputHeading: "Inches",
+    outputHeading: "Centimeters",
+    outputLabel: "cm",
+    convertToResult: (value) => value * 2.54
+  },
+  yards: {
+    inputHeading: "Yards",
+    outputHeading: "Centimeters",
+    outputLabel: "cm",
+    convertToResult: (value) => value * 91.44
+  },
+  centimeters: {
+    inputHeading: "Centimeters",
+    outputHeading: "Inches",
+    outputLabel: "in",
+    convertToResult: (value) => value / 2.54
+  }
 };
 
-function getUnitLabel() {
-  return unitSelect.value === "yards" ? "yards" : "inches";
+function getSelectedUnit() {
+  return units[selectedUnitKey] || units.inches;
 }
 
-function formatCentimeters(value) {
+function formatResult(value) {
   return value.toLocaleString("en-US", {
     maximumFractionDigits: 2
   });
 }
 
-function calculateCentimeters(inputValue) {
+function calculateResult(inputValue) {
   const numberValue = Number(inputValue);
 
   if (inputValue.trim() === "" || !Number.isFinite(numberValue)) {
     return "";
   }
 
-  return `${formatCentimeters(numberValue * centimetersPerUnit[unitSelect.value])} cm`;
+  const selectedUnit = getSelectedUnit();
+  return `${formatResult(selectedUnit.convertToResult(numberValue))} ${selectedUnit.outputLabel}`;
 }
 
 function saveValues() {
@@ -37,7 +56,7 @@ function saveValues() {
   const values = inputs.map((input) => input.value);
 
   localStorage.setItem(storageKey, JSON.stringify({
-    unit: unitSelect.value,
+    unit: selectedUnitKey,
     values
   }));
 }
@@ -45,15 +64,21 @@ function saveValues() {
 function updateAllRows() {
   // Auto-calculation happens here whenever the unit changes or a box is typed in.
   const rows = document.querySelectorAll(".conversion-row");
-  const unitLabel = getUnitLabel();
+  const selectedUnit = getSelectedUnit();
+
+  inputHeading.textContent = selectedUnit.inputHeading;
+  resultHeading.textContent = selectedUnit.outputHeading;
+  conversionOptions.forEach((option) => {
+    const isSelected = option.dataset.unit === selectedUnitKey;
+    option.classList.toggle("is-selected", isSelected);
+    option.setAttribute("aria-pressed", String(isSelected));
+  });
 
   rows.forEach((row) => {
     const input = row.querySelector(".measure-input");
-    const label = row.querySelector(".unit-label");
     const result = row.querySelector(".result");
 
-    label.textContent = unitLabel;
-    result.textContent = calculateCentimeters(input.value);
+    result.textContent = calculateResult(input.value);
   });
 
   saveValues();
@@ -69,7 +94,7 @@ function loadSavedValues() {
   try {
     const parsedData = JSON.parse(savedData);
     return {
-      unit: parsedData.unit === "yards" ? "yards" : "inches",
+      unit: units[parsedData.unit] ? parsedData.unit : "inches",
       values: Array.isArray(parsedData.values) ? parsedData.values : []
     };
   } catch (error) {
@@ -90,7 +115,6 @@ function createRows(savedValues) {
         step="any"
         aria-label="Measurement ${index + 1}"
       >
-      <span class="unit-label"></span>
       <output class="result" aria-live="polite"></output>
     `;
 
@@ -116,9 +140,15 @@ function clearAllValues() {
 }
 
 const savedState = loadSavedValues();
-unitSelect.value = savedState.unit;
+selectedUnitKey = savedState.unit;
 createRows(savedState.values);
 updateAllRows();
 
-unitSelect.addEventListener("change", updateAllRows);
+conversionOptions.forEach((option) => {
+  option.addEventListener("click", () => {
+    selectedUnitKey = units[option.dataset.unit] ? option.dataset.unit : "inches";
+    updateAllRows();
+  });
+});
+
 clearAllButton.addEventListener("click", clearAllValues);

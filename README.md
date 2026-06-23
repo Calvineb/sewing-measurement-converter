@@ -4,7 +4,8 @@ A beginner-friendly static website for keeping several sewing pattern conversion
 
 ## What It Does
 
-- Converts inches to centimeters or yards to centimeters.
+- Converts inches or yards to centimeters, and centimeters to inches.
+- Uses three one-tap conversion buttons instead of a dropdown.
 - Shows 10 scratchpad rows so multiple measurements can stay on screen.
 - Recalculates automatically while typing.
 - Remembers the selected unit and typed values with localStorage.

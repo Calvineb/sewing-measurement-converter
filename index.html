@@ -11,21 +11,18 @@
   <main class="app-shell">
     <section class="converter-card" aria-labelledby="page-title">
       <header class="app-header">
-        <p class="label-tag">Pattern scratchpad</p>
-        <h1 id="page-title">Sewing Measurement Converter</h1>
+        <h1 id="page-title">Sewing Converter</h1>
       </header>
 
-      <div class="settings-row">
-        <label for="unit-select">Convert from:</label>
-        <select id="unit-select" name="unit">
-          <option value="inches">Inches</option>
-          <option value="yards">Yards</option>
-        </select>
+      <div class="conversion-picker" aria-label="Choose conversion">
+        <button class="conversion-option" type="button" data-unit="inches" aria-pressed="true">in → cm</button>
+        <button class="conversion-option" type="button" data-unit="yards" aria-pressed="false">yd → cm</button>
+        <button class="conversion-option" type="button" data-unit="centimeters" aria-pressed="false">cm → in</button>
       </div>
 
       <div class="rows-header" aria-hidden="true">
-        <span>Measurement</span>
-        <span>Centimeters</span>
+        <span id="input-heading">Inches</span>
+        <span id="result-heading">Centimeters</span>
       </div>
 
       <div id="conversion-rows" class="conversion-rows" aria-label="Conversion scratchpad"></div>
