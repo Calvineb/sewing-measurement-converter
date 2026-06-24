@@ -26,6 +26,12 @@ const units = {
     outputHeading: "Inches",
     outputLabel: "in",
     convertToResult: (value) => value / 2.54
+  },
+  "centimeters-to-yards": {
+    inputHeading: "Centimeters",
+    outputHeading: "Yards",
+    outputLabel: "yd",
+    convertToResult: (value) => value / 91.44
   }
 };
 
